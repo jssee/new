@@ -25,7 +25,7 @@ bun scripts/rename.ts my-project
 <!-- rename:end -->
 
 ```sh
-bun run setup                  # install, start Postgres, create this checkout's database
+bun run setup                  # install, fetch a headless browser, start Postgres, create this checkout's database
 bunx portless service install  # once per machine; needs sudo
 bun run dev                    # https://myapp.localhost
 ```
@@ -38,10 +38,11 @@ Without the portless proxy, `PORTLESS=0 bun run dev` serves plain Vite at `http:
 
 | Command               | What it does                                                          |
 | --------------------- | --------------------------------------------------------------------- |
-| `bun run setup`       | Install dependencies and push the schema to this checkout's database  |
+| `bun run setup`       | Install dependencies and a headless browser, push the local schema    |
 | `bun run dev`         | Start the dev server through portless                                 |
 | `bun run check`       | Lint, format check, type check, env audit and tests; CI runs the same |
 | `bun run test`        | Run the tests alone                                                   |
+| `bun run verify`      | Drive each flow in a real browser; evidence lands in `.evidence/`     |
 | `bun run fix`         | Fix lint and formatting                                               |
 | `bun run build`       | Build the web app for Vercel                                          |
 | `bun run env:check`   | Validate the env without printing secrets                             |
@@ -59,8 +60,9 @@ Without the portless proxy, `PORTLESS=0 bun run dev` serves plain Vite at `http:
 apps/web/        SvelteKit app: routes, remote functions, UI, env schema
 packages/api/    oRPC contract, router and middleware
 packages/db/     Drizzle schema, migrations and local Postgres
+verify/          Browser flows that prove each user-visible behavior
 docs/            OBSERVABILITY.md: what gets logged and where
-.github/         CI: check every change, migrate production after merge
+.github/         CI: check and verify every change, migrate production after merge
 ```
 
 Each directory with rules has an `AGENTS.md`.

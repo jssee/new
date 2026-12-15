@@ -32,9 +32,33 @@ jobs:
       - run: bun run check
       - run: bun run build
 
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ${{ runner.os }}-bun-
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run verify
+      # What each flow saw: screenshots, requests and the server's events.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidence
+          path: .evidence
+          include-hidden-files: true
+
   migrate:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: check
+    needs: [ check, verify ]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -52,4 +52,4 @@ evlog redacts common patterns (emails, card numbers, bearer tokens, keys named `
 
 In production, nowhere yet: there is no drain until the project picks a logging backend. Events print to the console as JSON lines, and Vercel captures them in the function logs. To send them somewhere, add a `drain` to `evlog.config.ts`.
 
-In development, events print pretty to the console and are also written as JSON lines to `apps/web/.evlog/logs/<date>.jsonl`.
+In development, events print pretty to the console and are also written as JSON lines to `apps/web/.evlog/logs/<date>.jsonl`. A request that sends an `x-request-id` header gets that value as its `requestId`, which is how `bun run verify` finds the events of each flow.
