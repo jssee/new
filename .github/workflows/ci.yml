@@ -78,6 +78,16 @@ jobs:
       # The rehearsal: every migration, in order, on an empty database.
       - run: bun run db:migrate
       - run: bun run verify
+      # rename:start
+      # The template's own feature: a project made from it must start green.
+      - name: A renamed project passes its check and its flows
+        run: |
+          git clone . "$RUNNER_TEMP/renamed"
+          cd "$RUNNER_TEMP/renamed"
+          bun scripts/rename.ts renamed-app
+          bun run check
+          bun run verify
+      # rename:end
       # What each flow saw: screenshots, requests and the server's events.
       - uses: actions/upload-artifact@v7
         if: always()
