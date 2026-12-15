@@ -10,3 +10,4 @@ dist
 .env.*
 !.env.schema
 apps/web/src/env.d.ts
+.evlog
