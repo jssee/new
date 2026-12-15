@@ -3,11 +3,40 @@
   "extends": ["ultracite/biome/core", "ultracite/biome/svelte"],
   "overrides": [
     // App code reads configuration from `ENV` (varlock/env), which is validated
-    // against .env.schema, and packages receive it as arguments. Ultracite
-    // turns this rule off globally.
+    // against .env.schema, and packages receive it as arguments. It logs
+    // through evlog: on the server by adding fields to the request's event, in
+    // the browser with `log` from `evlog/client`. Ultracite turns both rules
+    // off globally.
     {
       "includes": ["apps/web/src/**", "packages/*/src/**"],
-      "linter": { "rules": { "style": { "noProcessEnv": "error" } } }
+      "linter": {
+        "rules": {
+          "style": { "noProcessEnv": "error" },
+          "suspicious": { "noConsole": "error" }
+        }
+      }
+    },
+    // `createDb` opens a new pool on every call. The web app calls it once and
+    // hands the result to procedures as `context.db`.
+    {
+      "includes": ["packages/api/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@myapp/db": {
+                    "importNames": ["createDb"],
+                    "message": "Query through `context.db`."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     },
     // drizzle-kit writes these; a committed migration is never edited.
     {

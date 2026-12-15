@@ -14,8 +14,10 @@ Biome enforces each boundary (`biome.jsonc`), so crossing one fails `bun run che
 - Only remote functions (`*.remote.ts`) and the HTTP API route (`src/routes/api/`) call procedures. `noRestrictedImports` bans `@myapp/api` and `#lib/server/api.ts` everywhere else in `apps/web`; `@myapp/api/schema` stays importable.
 - Each workspace imports only what its own `package.json` declares: `noUndeclaredDependencies`.
 - App and package code never reads `process.env` (`noProcessEnv` on `apps/web/src` and `packages/*/src`) or SvelteKit's `$env/*` (`noRestrictedImports`). Packages take configuration as arguments, such as `createDb(databaseUrl)`.
+- App and package code never writes to the console: `noConsole`. See `docs/OBSERVABILITY.md`.
+- Only the web app's server wiring calls `createDb`. `noRestrictedImports` bans it in `packages/api`.
 
-When a new rule can be expressed as a Biome rule, add it to `biome.jsonc` instead of writing it here.
+When a new rule can be expressed as a Biome rule, add it to `biome.jsonc` instead of writing it here, and add the mistake it rejects to `biome.test.ts`, which proves each rule above still fires.
 
 Scripts run with plain `bun run --cwd <dir>` or `--filter`. There is no task orchestrator.
 
