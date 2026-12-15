@@ -20,6 +20,22 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The base branch too, to compare migrations against it.
+          fetch-depth: 0
+      # An applied migration never runs again, so an edit to one reaches only
+      # databases created later.
+      - name: Committed migrations are unchanged
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          # Not the journal, which every new migration appends to.
+          changed=$(git diff --name-only --diff-filter=MDR "$BASE...HEAD" -- 'packages/db/migrations/*.sql' 'packages/db/migrations/meta/*_snapshot.json')
+          if [ -n "$changed" ]; then
+            echo "::error title=Committed migration changed::Generate a new migration instead of editing: $changed"
+            exit 1
+          fi
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
@@ -35,6 +51,18 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [ "5432:5432" ]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 1s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -47,6 +75,8 @@ jobs:
           restore-keys: ${{ runner.os }}-bun-
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
+      # The rehearsal: every migration, in order, on an empty database.
+      - run: bun run db:migrate
       - run: bun run verify
       # What each flow saw: screenshots, requests and the server's events.
       - uses: actions/upload-artifact@v7
