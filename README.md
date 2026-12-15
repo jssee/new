@@ -40,7 +40,8 @@ Without the portless proxy, `PORTLESS=0 bun run dev` serves plain Vite at `http:
 | --------------------- | --------------------------------------------------------------------- |
 | `bun run setup`       | Install dependencies and push the schema to this checkout's database  |
 | `bun run dev`         | Start the dev server through portless                                 |
-| `bun run check`       | Lint, format check, type check and env audit; CI runs the same        |
+| `bun run check`       | Lint, format check, type check, env audit and tests; CI runs the same |
+| `bun run test`        | Run the tests alone                                                   |
 | `bun run fix`         | Fix lint and formatting                                               |
 | `bun run build`       | Build the web app for Vercel                                          |
 | `bun run env:check`   | Validate the env without printing secrets                             |

@@ -21,7 +21,7 @@
   },
   "scripts": {
     "build": "bun run --cwd apps/web build",
-    "check": "ultracite check && tsc --noEmit -p tsconfig.json && bun run --elide-lines=0 --filter './apps/*' --filter './packages/*' check",
+    "check": "ultracite check && tsc --noEmit -p tsconfig.json && bun run --elide-lines=0 --filter './apps/*' --filter './packages/*' check && bun test",
     "db:generate": "bun run --cwd packages/db db:generate",
     "db:migrate": "bun run --cwd packages/db db:migrate",
     "db:prune": "bun run --cwd packages/db db:prune",
@@ -32,10 +32,12 @@
     "dev": "bun run --cwd apps/web dev",
     "env:check": "bun run --cwd apps/web env:check",
     "fix": "ultracite fix",
-    "setup": "bun install && bun run db:push"
+    "setup": "bun install && bun run db:push",
+    "test": "bun test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.3",
+    "@types/bun": "^1.4.5",
     "@types/node": "^24.19.2",
     "lefthook": "^2.2.2",
     "portless": "0.15.12",

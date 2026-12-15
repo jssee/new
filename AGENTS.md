@@ -38,9 +38,9 @@ Write the procedure in `packages/api` (see `packages/api/AGENTS.md`), call it fr
 
 ## Verification
 
-- `bun run check` must pass: lint, format, types and the env audit, the same command CI runs. `bun run fix` fixes formatting.
+- `bun run check` must pass: lint, format, types, the env audit and the tests, the same command CI runs. `bun run fix` fixes formatting.
 - The pre-commit hook fixes staged files and blocks committed secrets. Never skip hooks unless told to.
-- Rely on TypeScript for what it guarantees; write tests for behavior it can't check.
+- Rely on TypeScript for what it guarantees; write tests for behavior it can't check. Tests are `*.test.ts` files beside the code, run by `bun test`. Only pure modules run there: a file that imports `$app/*` needs the dev server.
 
 ## Logging
 

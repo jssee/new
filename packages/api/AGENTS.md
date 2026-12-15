@@ -7,12 +7,10 @@ The API decides: contracts, authorization and product behavior. The web app call
 Work in this order:
 
 1. **Schema** (`src/schema.ts`): valibot input and output schemas. They are public shapes; map Drizzle rows onto them instead of exposing row types, so a schema change never changes the API.
-2. **Contract** (`src/contract.ts`): every procedure declares `.meta(openapi({ method, path }))` and `.output(...)`, plus `.input(...)` when it takes one.
+2. **Contract** (`src/contract.ts`): the method, path and output, plus `.input(...)` when it takes one. `src/contract.test.ts` fails a procedure that leaves one out.
 3. **Router** (`src/router.ts`): implement it with `os.<name>.handler(...)`.
 
 A `GET` procedure has no side effects: browsers send cookies on top-level GET navigations.
-
-The path `/logs` is reserved: `/api/logs` is the web app's browser-log endpoint, which takes precedence over the API.
 
 Split a crowded file into `src/schemas/`, `src/contracts/` and `src/routers/`, and keep the `exports` in `package.json` pointing at their entry points.
 

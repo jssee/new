@@ -1,7 +1,13 @@
 {
   "extends": "./tsconfig.base.json",
-  // An explicit empty list lets tsc pass while scripts/ has no files;
-  // without it, an empty include is error TS18003.
-  "files": [],
-  "include": ["scripts"]
+  "compilerOptions": {
+    // Only this project sees Bun's types: scripts and tests run on Bun, while
+    // app and package code runs on Node, so each workspace excludes its tests.
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "scripts",
+    "apps/*/src/**/*.test.ts",
+    "packages/*/src/**/*.test.ts"
+  ]
 }
