@@ -1,4 +1,5 @@
-import { type Context, router } from "@myapp/api";
+import type { Context } from "@myapp/api";
+import { router } from "@myapp/api";
 import { expectedError } from "@myapp/api/errors";
 import { createRouterClient } from "@orpc/server";
 import { error } from "@sveltejs/kit";

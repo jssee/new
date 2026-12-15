@@ -45,12 +45,6 @@
       "formatter": { "enabled": false },
       "assist": { "enabled": false }
     },
-    // Drizzle creates columns in key order, so sorting keys would alphabetize
-    // every table's columns.
-    {
-      "includes": ["packages/db/src/schema/**"],
-      "assist": { "actions": { "source": { "useSortedKeys": "off" } } }
-    },
     // Web adapts; API decides. Only the API package queries the database, and
     // only remote functions call procedures. Each later override replaces this
     // pattern list rather than merging with it, so the `$env` group repeats.

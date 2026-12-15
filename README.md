@@ -92,7 +92,7 @@ CI migrates only production. If previews use a separate database, migrate it you
 OrbStack serves Postgres at `postgres.myapp.orb.local` without publishing a port. On Docker Desktop or Linux, publish it on loopback instead. In `packages/db/docker-compose.yml`, add to the `postgres` service:
 
 ```yaml
-ports: ["127.0.0.1:5432:5432"]
+ports: [ "127.0.0.1:5432:5432" ]
 ```
 
 Then, in `packages/db/scripts/local.ts`, change `host` to `localhost`.

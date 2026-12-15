@@ -13,7 +13,8 @@
 //   events.jsonl   the server's wide events for those requests
 //
 // and .evidence/server.log the dev server's output.
-import { type ChildProcess, spawn } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
+import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
   createWriteStream,
@@ -26,8 +27,10 @@ import {
 } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
-import { type Browser, chromium } from "playwright";
-import { type Flow, flows, type WideEvent } from "./flows.ts";
+import type { Browser } from "playwright";
+import { chromium } from "playwright";
+import type { Flow, WideEvent } from "./flows.ts";
+import { flows } from "./flows.ts";
 
 const root = join(import.meta.dirname, "..");
 const web = join(root, "apps/web");

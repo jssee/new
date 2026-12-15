@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { createRouterClient, ORPCError, os } from "@orpc/server";
-import { createLogger, type RequestLogger } from "evlog";
+import type { RequestLogger } from "evlog";
+import { createLogger } from "evlog";
 import { logging } from "./logging.ts";
 
 const base = os.$context<{ log: RequestLogger }>();

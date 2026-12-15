@@ -19,7 +19,6 @@ const VALID_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 // holds the end marker, in any comment syntax. They wrap the rename
 // instructions and each piece of the notes example that sits in a shared file.
 const RENAME_BLOCK = /^[^\n]*rename:start[^\n]*\n.*?rename:end[^\n]*\n/gmsu;
-const BLANK_LINES = /\n{3,}/gu;
 const ONLY_COMMENTS = /^(?:\s*\/\/[^\n]*\n)*\s*$/u;
 // The rest of the notes example: files of its own, and every migration.
 const EXAMPLE_PATHS = [
@@ -71,10 +70,7 @@ for (const file of tracked) {
     file.endsWith(".ts") && ONLY_COMMENTS.test(withoutBlocks)
       ? `${withoutBlocks}export {};\n`
       : withoutBlocks;
-  // Markdown has no formatter to close the gap a removed block leaves.
-  const renamed = (
-    file.endsWith(".md") ? stripped.replace(BLANK_LINES, "\n\n") : stripped
-  ).replaceAll(PLACEHOLDER, name);
+  const renamed = stripped.replaceAll(PLACEHOLDER, name);
   if (renamed !== text) {
     writeFileSync(path, renamed);
   }
