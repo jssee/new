@@ -8,10 +8,10 @@
       "packages/*"
     ],
     "catalog": {
-      "@orpc/contract": "2.0.0-beta.46",
-      "@orpc/openapi": "2.0.0-beta.46",
-      "@orpc/server": "2.0.0-beta.46",
-      "@orpc/valibot": "2.0.0-beta.46",
+      "@orpc/contract": "2.0.0-beta.55",
+      "@orpc/openapi": "2.0.0-beta.55",
+      "@orpc/server": "2.0.0-beta.55",
+      "@orpc/valibot": "2.0.0-beta.55",
       "@varlock/vite-integration": "^1.5.4",
       "drizzle-orm": "^0.45.4",
       "evlog": "^2.34.0",

@@ -1,4 +1,4 @@
-import { COMMON_ERROR_STATUS_MAP, ORPCError } from "@orpc/server";
+import { COMMON_ERROR_STATUSES, ORPCError } from "@orpc/server";
 
 /**
  * The single definition of an expected error: an `ORPCError` whose code maps
@@ -10,7 +10,7 @@ export function expectedError(error: unknown) {
     return;
   }
   const status: number | undefined =
-    COMMON_ERROR_STATUS_MAP[error.code as keyof typeof COMMON_ERROR_STATUS_MAP];
+    COMMON_ERROR_STATUSES[error.code as keyof typeof COMMON_ERROR_STATUSES];
   if (status === undefined || status < 400 || status >= 500) {
     return;
   }
