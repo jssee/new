@@ -17,7 +17,7 @@
     "db:studio": "varlock run --inject vars --path ../../apps/web/ --filter=DATABASE_URL -- sh -c 'bun scripts/local.ts ensure && drizzle-kit studio'"
   },
   "dependencies": {
-    "drizzle-orm": "^0.45.4",
+    "drizzle-orm": "catalog:",
     "pg": "^8.23.1"
   },
   "devDependencies": {

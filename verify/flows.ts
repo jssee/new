@@ -37,6 +37,10 @@ export const expectEvent = (
   }
 };
 
+// rename:start
+const NOTE_URL = /\/notes\/[0-9a-f-]{36}$/u;
+// rename:end
+
 export const flows: Record<string, Flow> = {
   home: {
     about: "The home page calls the health procedure and shows its answer.",
@@ -48,4 +52,42 @@ export const flows: Record<string, Flow> = {
       await page.getByText("API: OK").waitFor();
     },
   },
+  // rename:start
+  notes: {
+    about:
+      "A note can be added, appears in the list and opens on its own page.",
+    events: (events) => {
+      expectEvent(events, { level: "info", operation: "notes.create" });
+      expectEvent(events, { level: "info", operation: "notes.get" });
+    },
+    run: async (page) => {
+      const body = `Verify ${new Date().toISOString()}`;
+      await page.goto("/notes");
+      await page.getByLabel("New note").fill(body);
+      await page.getByRole("button", { name: "Add" }).click();
+      await page.getByRole("link", { name: body }).click();
+      await page.waitForURL(NOTE_URL);
+      await page.getByText(body).waitFor();
+    },
+  },
+  "notes-empty": {
+    about: "An empty note is refused with a message beside the field.",
+    run: async (page) => {
+      await page.goto("/notes");
+      await page.getByRole("button", { name: "Add" }).click();
+      await page.getByText("Write something first.").waitFor();
+    },
+  },
+  "notes-missing": {
+    about:
+      "A note that doesn't exist says so, and the server logs a 404 at warn.",
+    events: (events) => {
+      expectEvent(events, { level: "warn", operation: "notes.get" });
+    },
+    run: async (page) => {
+      await page.goto("/notes/00000000-0000-4000-8000-000000000000");
+      await page.getByText("This note doesn't exist.").waitFor();
+    },
+  },
+  // rename:end
 };

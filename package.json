@@ -13,6 +13,7 @@
       "@orpc/server": "2.0.0-beta.46",
       "@orpc/valibot": "2.0.0-beta.46",
       "@varlock/vite-integration": "^1.5.4",
+      "drizzle-orm": "^0.45.4",
       "evlog": "^2.34.0",
       "typescript": "^6.0.3",
       "valibot": "^1.5.0",

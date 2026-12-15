@@ -25,6 +25,18 @@ Scripts run with plain `bun run --cwd <dir>` or `--filter`. There is no task orc
 
 Write the procedure in `packages/api` (see `packages/api/AGENTS.md`), call it from a remote function in `apps/web` (see `apps/web/AGENTS.md`), then render it. Extend the layer that already owns a concern instead of adding a new one.
 
+<!-- rename:start -->
+
+Notes is the worked example; copy its shape. Renaming the project removes it.
+
+- Table: `notes` in `packages/db/src/schema/index.ts`, with its migration.
+- Procedures: `notes` in `packages/api/src/schema.ts`, `contract.ts` and `router.ts`. `get` shows an expected error; `toNote` maps a row onto the public shape.
+- Remote functions: `apps/web/src/lib/notes.remote.ts`, a query, a validated query and a form.
+- Pages: `apps/web/src/routes/notes/`, with the form's field errors and the error boundary for a missing note.
+- Flows: `notes`, `notes-empty` and `notes-missing` in `verify/flows.ts`.
+
+<!-- rename:end -->
+
 ## Env
 
 - `apps/web/.env.schema` declares every config item. Declare an item in the same change that first reads it; `varlock audit` fails on unused items.

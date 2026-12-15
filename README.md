@@ -22,6 +22,8 @@ First, rename the project from the `myapp` placeholder. The name must be kebab-c
 bun scripts/rename.ts my-project
 ```
 
+The script also removes the notes example (a table, three procedures, two pages and their flows), which shows the shape of a feature while you work on the template itself.
+
 <!-- rename:end -->
 
 ```sh

@@ -24,4 +24,8 @@
       </p>
     {/snippet}
   </svelte:boundary>
+
+  <!-- rename:start -->
+  <a class="hover:underline" href="/notes">Notes</a>
+  <!-- rename:end -->
 </main>
