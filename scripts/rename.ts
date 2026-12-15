@@ -15,9 +15,6 @@ const PLACEHOLDER = "myapp";
 // project name. The group doesn't capture, which Ultracite requires.
 const VALID_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 const RENAME_BLOCK = /<!-- rename:start -->.*?<!-- rename:end -->\n*/su;
-// STARTER.md specifies the template itself, placeholder included, so it stays
-// as written in projects made from it.
-const KEEP = new Set(["STARTER.md"]);
 
 const [, , name] = process.argv;
 if (!(name && VALID_NAME.test(name))) {
@@ -33,7 +30,7 @@ const tracked = execFileSync("git", ["ls-files", "-z"], {
   encoding: "utf8",
 })
   .split("\0")
-  .filter((file) => file && !KEEP.has(file));
+  .filter(Boolean);
 
 for (const file of tracked) {
   const path = join(root, file);
