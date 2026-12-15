@@ -1,4 +1,4 @@
-import type { AuditableLogger } from "evlog";
+import type { ForkableLogger } from "evlog";
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
@@ -9,9 +9,10 @@ declare global {
     interface Locals {
       /**
        * This request's wide event, created by evlog's `handle` hook. Its
-       * logger has `audit`, which the API's `EvlogOrpcContext` requires.
+       * logger has `audit` and `fork`, which the API's `EvlogOrpcContext`
+       * requires.
        */
-      log: AuditableLogger;
+      log: ForkableLogger;
     }
     // interface PageData {}
     // interface PageState {}

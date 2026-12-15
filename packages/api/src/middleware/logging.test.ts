@@ -1,10 +1,9 @@
 import { expect, test } from "bun:test";
 import { createRouterClient, ORPCError, os } from "@orpc/server";
-import { createLogger } from "evlog";
-import type { EvlogOrpcContext } from "evlog/orpc";
+import { createLogger, type RequestLogger } from "evlog";
 import { logging } from "./logging.ts";
 
-const base = os.$context<EvlogOrpcContext>();
+const base = os.$context<{ log: RequestLogger }>();
 const router = base.use(logging).router({
   broken: base.handler(() => {
     throw new Error("boom");

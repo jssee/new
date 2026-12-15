@@ -1,5 +1,5 @@
 import { os } from "@orpc/server";
-import type { EvlogOrpcContext } from "evlog/orpc";
+import type { RequestLogger } from "evlog";
 import { expectedError } from "../errors.ts";
 
 /**
@@ -8,7 +8,8 @@ import { expectedError } from "../errors.ts";
  * instead of `error`.
  */
 export const logging = os
-  .$context<EvlogOrpcContext>()
+  // Only what it uses, so any evlog logger will do, including a test's.
+  .$context<{ log: RequestLogger }>()
   .middleware(async ({ context, next, path }) => {
     context.log.set({ operation: path.join(".") });
     try {
