@@ -3,23 +3,25 @@
   import { health } from "#lib/health.remote.ts";
 </script>
 
-<h1>Welcome to SvelteKit</h1>
-<p>
-  Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read
-  the documentation
-</p>
+<svelte:head>
+  <title>myapp</title>
+</svelte:head>
 
-<svelte:boundary>
-  <p>API: {await health()}</p>
+<main class="mx-auto flex max-w-xl flex-col gap-4 p-6">
+  <h1 class="text-2xl font-semibold">myapp</h1>
 
-  {#snippet pending()}
-    <p>API: checking…</p>
-  {/snippet}
+  <svelte:boundary>
+    <p class="text-muted-foreground">API: {await health()}</p>
 
-  {#snippet failed(_error, reset)}
-    <p>
-      API: unavailable
-      <Button onclick={reset} size="xs" variant="outline">Retry</Button>
-    </p>
-  {/snippet}
-</svelte:boundary>
+    {#snippet pending()}
+      <p class="text-muted-foreground">API: checking…</p>
+    {/snippet}
+
+    {#snippet failed(_error, reset)}
+      <p>
+        API: unavailable
+        <Button onclick={reset} size="xs" variant="outline">Retry</Button>
+      </p>
+    {/snippet}
+  </svelte:boundary>
+</main>
